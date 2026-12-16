@@ -1,18 +1,75 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>App Notas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Notas - Rediseño UX/UI</title>
+  <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-<h1>Mis notas</h1>
-<input id="nota" placeholder="Escribe una nota">
-<button onclick="agregar()">Agregar</button>
-<ul id="lista"></ul>
-<script>
-function agregar() {
-const texto = document.getElementById("nota").value; const item = document.createElement("li"); item.textContent = texto; document.getElementById("lista").appendChild(item);
-}
-</script>
+  <main class="contenedor">
+    <header class="encabezado">
+      <img
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%231d4ed8'><path d='M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9l5-5V5c0-1.1-.9-2-2-2zm-5 14v-3h3l-3 3z'/></svg>"
+        alt="Logotipo de App Notas"
+        width="40"
+        height="40"
+      >
+      <div>
+        <h1>Mis notas</h1>
+        <p class="subtitulo">Organiza tus pendientes con validación, categorías y respaldo local.</p>
+      </div>
+    </header>
+
+    <div id="estado" class="mensaje" role="status" aria-live="polite"></div>
+
+    <form id="form-nota" class="tarjeta" novalidate>
+      <fieldset class="grupo-campos">
+        <legend>Nueva nota</legend>
+
+        <div class="campo">
+          <label for="titulo-nota">Título de la nota (obligatorio)</label>
+          <input type="text" id="titulo-nota" placeholder="Ej. Entregar laboratorio 11" required>
+        </div>
+
+        <div class="campo">
+          <label for="categoria-nota">Categoría</label>
+          <select id="categoria-nota">
+            <option value="Estudio">Estudio</option>
+            <option value="Trabajo">Trabajo</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="contenido-nota">Detalle de la nota (obligatorio)</label>
+          <textarea id="contenido-nota" rows="3" placeholder="Escribe aquí el contenido de tu nota..." required></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" id="btn-agregar" class="btn btn-primario" disabled>
+        Agregar nota
+      </button>
+    </form>
+
+    <section class="tarjeta" aria-labelledby="titulo-lista">
+      <div class="barra-filtro">
+        <h2 id="titulo-lista">Notas guardadas</h2>
+        <div class="filtro-grupo">
+          <label for="filtro-categoria">Filtrar por categoría</label>
+          <select id="filtro-categoria">
+            <option value="Todas">Todas</option>
+            <option value="Estudio">Estudio</option>
+            <option value="Trabajo">Trabajo</option>
+            <option value="Personal">Personal</option>
+          </select>
+        </div>
+      </div>
+
+      <ul id="lista-notas" class="lista-notas"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
 </body>
 </html>

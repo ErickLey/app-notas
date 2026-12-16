@@ -22,4 +22,4 @@
 ![Puntaje Lighthouse 96 antes del rediseño](image.png)
 
 ### Después del rediseño
-![Puntaje Lighthouse Después](lighthouse-despues.png)
+![Puntaje Lighthouse 100 despues del rediseño](image-2.png)
